@@ -69,6 +69,7 @@ jobs:
           make defconfig
           mkdir -p files
           if [ -d "$GITHUB_WORKSPACE/files" ]; then cp -r "$GITHUB_WORKSPACE/files/." files/; fi
+          chmod +x files/etc/uci-defaults/* 2>/dev/null || true
 
       - name: Download packages
         working-directory: ./openwrt
