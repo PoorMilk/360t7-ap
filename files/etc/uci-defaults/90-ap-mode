@@ -1,0 +1,35 @@
+#!/bin/sh
+# 首次启动即进入 AP 模式：静态 IP、关 DHCP/DNS、关防火墙、wan 口并入 br-lan
+IP="${AP_IP:-192.168.10.2}"
+GW="${AP_GW:-192.168.10.1}"
+SSID="${AP_SSID:-360T7-AP}"
+KEY="${AP_KEY:-12345678}"
+
+uci -q set network.lan.proto='static'
+uci -q set network.lan.ipaddr="$IP"
+uci -q set network.lan.netmask='255.255.255.0'
+uci -q set network.lan.gateway="$GW"
+uci -q set network.lan.dns="$GW"
+uci -q delete network.wan
+uci -q delete network.wan6
+uci -q add_list network.@device[0].ports='wan' 2>/dev/null
+
+uci -q set dhcp.lan.ignore='1'
+uci -q set dhcp.lan.dhcpv6='disabled'
+uci -q set dhcp.lan.ra='disabled'
+uci -q commit network
+uci -q commit dhcp
+
+/etc/init.d/dnsmasq disable 2>/dev/null
+/etc/init.d/firewall disable 2>/dev/null
+/etc/init.d/odhcpd disable 2>/dev/null
+
+if uci -q get wireless.@wifi-iface[0] >/dev/null 2>&1; then
+  uci -q set wireless.@wifi-iface[0].mode='ap'
+  uci -q set wireless.@wifi-iface[0].network='lan'
+  uci -q set wireless.@wifi-iface[0].ssid="$SSID"
+  uci -q set wireless.@wifi-iface[0].encryption='psk2'
+  uci -q set wireless.@wifi-iface[0].key="$KEY"
+  uci -q commit wireless
+fi
+exit 0
