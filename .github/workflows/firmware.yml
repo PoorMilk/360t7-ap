@@ -67,9 +67,6 @@ jobs:
           CONFIG_TARGET_ROOTFS_UBIFS=y
           EOF
           make defconfig
-          mkdir -p files
-          if [ -d "$GITHUB_WORKSPACE/files" ]; then cp -r "$GITHUB_WORKSPACE/files/." files/; fi
-          chmod +x files/etc/uci-defaults/* 2>/dev/null || true
 
       - name: Download packages
         working-directory: ./openwrt
@@ -97,9 +94,8 @@ jobs:
           tag_name: ${{ env.TAG_NAME }}
           name: 360T7 AP ${{ env.TAG_NAME }}
           body: |
-            360T7 AP 固件，默认已是 AP 模式
-            默认 IP 192.168.10.2 / 无 DHCP / 无防火墙
-            改 IP：LuCI - 网络 - 接口 - lan
+            360T7 原版固件，编译默认（首次进 192.168.1.1）
+            做 AP：LuCI 里 TurboACC 填一个 IP，一键切 AP 模式
           make_latest: true
 
       - name: Cleanup
