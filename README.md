@@ -1,5 +1,5 @@
-# 360T7 · AP 固件
+# 360T7 · 原版固件
 
-原版 128MB 闪存的 360T7 专用 AP 固件，源码 [padavanonly/immortalwrt-mt798x-6.6](https://github.com/padavanonly/immortalwrt-mt798x-6.6)。
-首启即 AP 模式：默认 IP `192.168.10.2`、关 DHCP/DNS/防火墙、所有网口桥接、WiFi `360T7-AP` / `12345678`。
-改 IP：LuCI → 网络 → 接口 → lan。License: GPL-2.0
+原版 128MB 闪存的 360T7 固件，源码 [padavanonly/immortalwrt-mt798x-6.6](https://github.com/padavanonly/immortalwrt-mt798x-6.6)。
+编译保持默认配置（首次进 `192.168.1.1`）；要做 AP 就在 TurboACC 里填一个 IP，一键切换。
+License: GPL-2.0
