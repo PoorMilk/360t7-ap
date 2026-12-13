@@ -56,6 +56,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ap-
 
+      - name: Apply Overlay Files
+        run: |
+          cd openwrt
+          if [ -d "$GITHUB_WORKSPACE/files" ]; then
+            cp -r "$GITHUB_WORKSPACE/files" ./
+            chmod +x ./files/etc/uci-defaults/* 2>/dev/null || true
+            find ./files -type f | sed 's/^/  /'
+          fi
+
       - name: Configure
         run: |
           cd openwrt
