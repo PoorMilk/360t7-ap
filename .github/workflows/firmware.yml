@@ -101,7 +101,7 @@ jobs:
         with:
           files: release/*
           tag_name: ${{ env.TAG_NAME }}
-          name: 360T7 AP ${{ env.TAG_NAME }}
+          name: 360T7 AP 128M
           body: |
             360T7 原版固件，编译默认（首次进 192.168.1.1）
             做 AP：LuCI 里 TurboACC 填一个 IP，一键切 AP 模式
