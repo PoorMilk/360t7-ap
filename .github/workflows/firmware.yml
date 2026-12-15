@@ -65,6 +65,12 @@ jobs:
             find ./files -type f | sed 's/^/  /'
           fi
 
+      - name: Install Themes
+        run: |
+          chmod +x "$GITHUB_WORKSPACE/diy-part1.sh"
+          cd openwrt
+          "$GITHUB_WORKSPACE/diy-part1.sh"
+
       - name: Configure
         run: |
           cd openwrt
