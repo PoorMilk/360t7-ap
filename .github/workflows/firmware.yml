@@ -75,6 +75,9 @@ jobs:
         run: |
           cd openwrt
           ./scripts/feeds update -a && ./scripts/feeds install -a
+          # 主题只保留 design：luci-light 集合硬依赖 +luci-theme-bootstrap，
+          # 不替换掉的话 defconfig 会把 bootstrap / bootstrap-dark / bootstrap-light 拉回来
+          find feeds/luci/collections -type f -name Makefile -exec sed -i 's/luci-theme-bootstrap/luci-theme-design/g' {} +
           cp -f "$GITHUB_WORKSPACE/$CONFIG_FILE" .config
           cat >> .config <<'EOF'
           CONFIG_CCACHE=y
